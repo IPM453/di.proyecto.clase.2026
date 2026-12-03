@@ -10,5 +10,7 @@ namespace di.proyecto.clase._2026.Servicios.Interfaces
     public interface IUsuarioServicio : IServicioGenerico<Usuario>
     {
         Task<Usuario?> LoginAsync(string username, string password);
+
+        Task<bool> UsuarioUnicoAsync(string username, CancellationToken cancellationToken = default);
     }
 }

@@ -52,7 +52,7 @@ namespace di.proyecto.clase_2026.Vista.Dialogos
                 usuario = await _usuarioServicio.LoginAsync(username, password); //Asociar el usuario que inicia sesion a la variable usuario
                 if (usuario != null)
                 {
-                    _usuarioSesion.UsuarioActual = usuario;
+                    _usuarioSesion.IniciarSesion(usuario);
                     Application.Current.MainWindow = _mainWindow;
                     _mainWindow.Show();
                     Close();

@@ -4,7 +4,7 @@ namespace di.proyecto.clase._2026.Servicios
 {
     public sealed class UsuarioSesion
     {
-        public Usuario? UsuarioActual { get; set; }
+        public Usuario? UsuarioActual { get; private set; }
 
         public bool EstaAutenticado => UsuarioActual is not null;
 

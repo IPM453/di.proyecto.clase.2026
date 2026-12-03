@@ -2,6 +2,8 @@
 using di.proyecto.clase._2026.Modelos;
 using di.proyecto.clase._2026.Servicios;
 using di.proyecto.clase._2026.Servicios.Interfaces;
+using di.proyecto.clase._2026.ViewModel;
+using di.proyecto.clase._2026.vista.Dialogos;
 using di.proyecto.clase_2026.Vista.Dialogos;
 using Microsoft.Extensions.DependencyInjection;
 using System.Configuration;
@@ -45,6 +47,11 @@ namespace di.proyecto.clase._2026
             services.AddScoped<IUsuarioServicio, UsuarioServicio>();
             services.AddTransient<IUsuarioRepositorio, UsuarioRepositorio>();
             services.AddSingleton<UsuarioSesion>();
+            services.AddTransient<IDialogoServicio, DialogoServicio>();
+            services.AddTransient<DialogoArticulo>();
+            services.AddTransient<DialogoUsuario>();
+
+            services.AddTransient<MainWindowViewModel>();
         }
 
         protected override void OnStartup(StartupEventArgs e)

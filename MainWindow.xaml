@@ -57,13 +57,13 @@
             <Fluent:RibbonTabItem Header="ARTÍCULOS" >
                 <!--Artículos-->
                 <Fluent:RibbonGroupBox Header="Artículos">
-                    <Fluent:Button LargeIcon="/Recursos/Iconos/addarticulo.png" Header="Nuevo" />
+                        <Fluent:Button LargeIcon="/Recursos/Iconos/addarticulo.png" Header="Nuevo" Command="{Binding ArticuloCommand}" />
                     <Fluent:Button LargeIcon="/Recursos/Iconos/gesarticulo.png" Header="Editar"/>
                     <Fluent:Button LargeIcon="/Recursos/Iconos/coche50.png" Header="Listado"/>
                 </Fluent:RibbonGroupBox>
                 <!--Modelo Artículo-->
                 <Fluent:RibbonGroupBox Header="Modelo Artículo">
-                    <Fluent:Button LargeIcon="/Recursos/Iconos/iconmodelo.png" Header="Nuevo" x:Name="btnAddModeloArticulo" Click="btnAddModeloArticulo_Click"/>
+                        <Fluent:Button LargeIcon="/Recursos/Iconos/iconmodelo.png" Header="Nuevo" x:Name="btnAddModeloArticulo" Command="{Binding ModeloArticuloCommand}"/>
                     <Fluent:Button LargeIcon="/Recursos/Iconos/coche50.png" Header="Editar"/>
                     <Fluent:Button LargeIcon="/Recursos/Iconos/listamodelos.png" Header="Listado"/>
                 </Fluent:RibbonGroupBox>
@@ -73,7 +73,7 @@
             <Fluent:RibbonTabItem Header="ADMINISTRACIÓN" >
                 <!--Gestión Usuarios-->
                 <Fluent:RibbonGroupBox Header="Gestión Usuarios">
-                    <Fluent:Button LargeIcon="/Recursos/Iconos/adduser.png" Header="Nuevo" />
+                        <Fluent:Button LargeIcon="/Recursos/Iconos/adduser.png" Header="Nuevo" Command="{Binding UsuarioCommand}" />
                     <Fluent:Button LargeIcon="/Recursos/Iconos/gesusuario.png" Header="Editar"/>
                     <Fluent:Button LargeIcon="/Recursos/Iconos/resetclave.png" Header="Contraseñas"/>
                     <Fluent:Button LargeIcon="/Recursos/Iconos/listausuarios.png" Header="Listado"/>

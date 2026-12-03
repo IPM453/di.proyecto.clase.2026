@@ -1,4 +1,5 @@
 ﻿using di.proyecto.clase._2026.Servicios;
+using di.proyecto.clase._2026.ViewModel;
 using di.proyecto.clase_2026.Vista.Dialogos;
 using MahApps.Metro.Controls;
 using System.Text;
@@ -20,19 +21,17 @@ namespace di.proyecto.clase._2026
         private MainWindow _mainWindow;
         private DialogoModeloArticulo _dialogoModeloArticulo;
         private readonly UsuarioSesion _usuarioSesion;
+        private readonly MainWindowViewModel _viewModel;
 
-        public MainWindow(DialogoModeloArticulo dialogoModeloArticulo, UsuarioSesion usuarioSesion)
+        public MainWindow(DialogoModeloArticulo dialogoModeloArticulo, 
+            UsuarioSesion usuarioSesion,
+            MainWindowViewModel mainWindowViewModel)
         {
             InitializeComponent();
             _dialogoModeloArticulo = dialogoModeloArticulo;
             _usuarioSesion = usuarioSesion;
-        }
-
-        private void btnAddModeloArticulo_Click(object sender, RoutedEventArgs e)
-        {
-            Application.Current.MainWindow = _mainWindow;
-            _dialogoModeloArticulo.Show();
-            Close();
+            _viewModel = mainWindowViewModel ?? throw new ArgumentNullException(nameof(mainWindowViewModel));
+            DataContext = _viewModel;
         }
 
         private void MetroWindow_Loaded(object sender, RoutedEventArgs e)

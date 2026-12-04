@@ -36,22 +36,37 @@ namespace di.proyecto.clase._2026
             services.AddDbContextFactory<DiinventarioexamenContext>();
             services.AddLogging();
 
+            // Registramos las ventanas de la aplicación
             services.AddTransient<Login>();
             services.AddTransient<MainWindow>();
-            services.AddTransient<DialogoModeloArticulo>();
             services.AddTransient<Func<Login>>(serviceProvider =>
                 () => serviceProvider.GetRequiredService<Login>());
             services.AddTransient<Func<MainWindow>>(serviceProvider =>
                 () => serviceProvider.GetRequiredService<MainWindow>());
 
-            services.AddScoped<IUsuarioServicio, UsuarioServicio>();
+            // Registramos los repositorios
+            services.AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddTransient<IUsuarioRepositorio, UsuarioRepositorio>();
+            services.AddTransient<IArticuloRepositorio, ArticuloRepositorio>();
+            services.AddTransient<IModeloArticuloRepositorio, ModeloArticuloRepositorio>();
+
+            // Registramos la clase UsuarioSesion como un singleton
             services.AddSingleton<UsuarioSesion>();
+
+            // Registramos los servicios
+            services.AddTransient<IUsuarioServicio, UsuarioServicio>();
             services.AddTransient<IDialogoServicio, DialogoServicio>();
+            services.AddTransient<IModeloArticuloServicio, ModeloArticuloServicio>();
+            services.AddTransient<IArticuloServicio, ArticuloServicio>();
+
+            // Registramos los diálogos 
+            services.AddTransient<DialogoModeloArticulo>();
             services.AddTransient<DialogoArticulo>();
             services.AddTransient<DialogoUsuario>();
 
+            // Registramos los ViewModels
             services.AddTransient<MainWindowViewModel>();
+            services.AddTransient<ModeloArticuloViewModel>();
         }
 
         protected override void OnStartup(StartupEventArgs e)

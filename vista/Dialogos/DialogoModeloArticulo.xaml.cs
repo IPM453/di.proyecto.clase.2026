@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls;
+﻿using di.proyecto.clase._2026.ViewModel;
+using MahApps.Metro.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,14 +16,19 @@ using System.Windows.Shapes;
 
 namespace di.proyecto.clase_2026.Vista.Dialogos
 {
-    /// <summary>
-    /// Lógica de interacción para DialogoModeloArticulo.xaml
-    /// </summary>
     public partial class DialogoModeloArticulo : MetroWindow
     {
-        public DialogoModeloArticulo()
+       private readonly ModeloArticuloViewModel _modeloArticuloViewModel;
+        public DialogoModeloArticulo(ModeloArticuloViewModel modeloArticuloViewModel)
         {
             InitializeComponent();
+            _modeloArticuloViewModel = modeloArticuloViewModel;
+            DataContext = _modeloArticuloViewModel;
+        }
+
+        private async void MetroWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            _modeloArticuloViewModel.InicializaASync();
         }
     }
 }

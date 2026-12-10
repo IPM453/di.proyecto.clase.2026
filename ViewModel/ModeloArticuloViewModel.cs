@@ -17,12 +17,13 @@ namespace di.proyecto.clase._2026.ViewModel
     {
         #region Propiedades privadas
         private readonly IModeloArticuloServicio _modeloArticuloServicio;
-        private string _nombre;
-        private string _descripcion;
-        private string _modelo;
-        private string _marca;
+        private string? _nombre;
+        private string? _descripcion;
+        private string? _modelo;
+        private string? _marca;
         private Tipoarticulo? _tipoArticulo;
         private List<Tipoarticulo>? _tiposArticulos;
+        private string _errorMessage;
         #endregion
 
 
@@ -70,6 +71,12 @@ namespace di.proyecto.clase._2026.ViewModel
         }
 
         public ICommand GuardarCommand { get; private set; }
+
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set => SetProperty(ref _errorMessage, value);
+        }
         #endregion
 
 
@@ -84,14 +91,19 @@ namespace di.proyecto.clase._2026.ViewModel
         public async Task InicializaASync()
         {
             TiposArticulos = await _modeloArticuloServicio.ObtenerTiposAsync();
-            GuardarCommand = CreateAsyncCommand(GuardarAsync);
         }
         #endregion
 
 
 
         #region Métodos privados
-        private async Task GuardarAsync()
+
+        #endregion
+
+
+
+        #region Métodos públicos
+        public async Task GuardarAsync()
         {
             ValidateAll();
             if (!HasErrors)
@@ -105,18 +117,14 @@ namespace di.proyecto.clase._2026.ViewModel
                     Tipo = TipoSeleccionado?.Idtipoarticulo
                 };
                 _modeloArticuloServicio.Add(modeloarticulo);
-            await _modeloArticuloServicio.SaveChangesAsync();
-            } 
-            else { 
-                MessageBox.Show("Hay errores de validación. Por favor, corríjalos antes de guardar.", "Error de validación", MessageBoxButton.OK, MessageBoxImage.Error);
+                await _modeloArticuloServicio.SaveChangesAsync();
+            }
+            else
+            {
+                MessageBox.Show("Hay errores de validación. Por favor, corríjalos antes de guardar.", "Error de validación",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        #endregion
-
-
-
-        #region Métodos públicos
-
         #endregion
     }
 }

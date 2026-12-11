@@ -48,6 +48,7 @@ namespace di.proyecto.clase._2026
             services.AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddTransient<IUsuarioRepositorio, UsuarioRepositorio>();
             services.AddTransient<IArticuloRepositorio, ArticuloRepositorio>();
+            services.AddTransient<ArticuloRepositorio>();
             services.AddTransient<IModeloArticuloRepositorio, ModeloArticuloRepositorio>();
 
             // Registramos la clase UsuarioSesion como un singleton
@@ -58,6 +59,7 @@ namespace di.proyecto.clase._2026
             services.AddTransient<IDialogoServicio, DialogoServicio>();
             services.AddTransient<IModeloArticuloServicio, ModeloArticuloServicio>();
             services.AddTransient<IArticuloServicio, ArticuloServicio>();
+            services.AddTransient<ArticuloServicio>();
 
             // Registramos los diálogos 
             services.AddTransient<DialogoModeloArticulo>();
@@ -67,6 +69,7 @@ namespace di.proyecto.clase._2026
             // Registramos los ViewModels
             services.AddTransient<MainWindowViewModel>();
             services.AddTransient<ModeloArticuloViewModel>();
+            services.AddTransient<ArticuloViewModel>();
         }
 
         protected override void OnStartup(StartupEventArgs e)

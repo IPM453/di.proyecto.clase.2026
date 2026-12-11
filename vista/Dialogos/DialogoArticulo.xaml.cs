@@ -1,4 +1,6 @@
-﻿using MahApps.Metro.Controls;
+﻿using di.proyecto.clase._2026.ViewModel;
+using MahApps.Metro.Controls;
+using MahApps.Metro.Controls.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,9 +22,32 @@ namespace di.proyecto.clase._2026.vista.Dialogos
     /// </summary>
     public partial class DialogoArticulo : MetroWindow
     {
-        public DialogoArticulo()
+
+        private readonly ArticuloViewModel _articuloViewModel;
+
+        public DialogoArticulo(ArticuloViewModel articuloViewModel)
         {
             InitializeComponent();
+            _articuloViewModel = articuloViewModel;
+            DataContext = _articuloViewModel;
+        }
+
+        private async void btnGuardarArticulo_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                await _articuloViewModel.GuardarArticuloAsync();
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                this.ShowMessageAsync("ERROR DE LA BD MAMAÑEMA", $"Error al guardar el artículo: {ex.Message}");
+            }
+        }
+
+        private async void MetroWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            _articuloViewModel.InicializaASync();
         }
     }
 }

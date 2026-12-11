@@ -6,8 +6,9 @@
         xmlns:local="clr-namespace:di.proyecto.clase._2026.vista.Dialogos"
         xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
         xmlns:mat="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Loaded="MetroWindow_Loaded"
         mc:Ignorable="d"
-        Title="DialogoArticulo" Height="750" Width="800">
+        Title="DialogoArticulo" Height="700" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -51,66 +52,72 @@
             <TextBlock Text="AÑADIR ARTÍCULO" Foreground="White" HorizontalAlignment="Center" FontSize="25" Margin="20"/>
         </Grid>
 
-        <TextBlock Text="Los campos en negrita son obligatorios" FontWeight="Bold" FontSize="15" Grid.Row="1" Grid.ColumnSpan="2" Margin="20,10,0,0"/>
+        <TextBlock Text="Los campos en negrita son obligatorios" FontWeight="Bold" FontSize="15"
+                   Grid.Row="1" Grid.ColumnSpan="2" Margin="20,10,0,0"/>
 
         <!-- Modelo (obligatorio) -->
         <TextBlock Text="Modelo de artículo: " FontSize="15" FontWeight="Bold" Grid.Row="2" Margin="20,10,0,0"/>
         <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbModelo"
-                  Grid.Row="3" Margin="20,0,10,0"/>
+                  Grid.Row="3" Margin="20,0,10,0"
+                  ItemsSource="{Binding ModelosArticulos}"
+                  DisplayMemberPath="Nombre"
+                  SelectedItem="{Binding ModeloArticuloSeleccionado, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}"/>
 
         <!-- Espacio (obligatorio) -->
         <TextBlock Text="Espacio: " FontSize="15" FontWeight="Bold" Grid.Row="2" Grid.Column="1" Margin="20,10,0,0"/>
         <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbEspacio"
-                  Grid.Row="3" Grid.Column="1" Margin="20,0,10,0"/>
+                  Grid.Row="3" Grid.Column="1" Margin="20,0,10,0"
+                  ItemsSource="{Binding Espacios}"
+                  DisplayMemberPath="Nombre"
+                  SelectedItem="{Binding EspacioSeleccionado, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}"/>
 
         <!-- Nº de serie -->
         <TextBlock Text="Número de serie: " FontSize="15" Grid.Row="4" Margin="20,10,0,0"/>
         <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}" x:Name="txtNumserie"
-                 Text="{Binding articulo.Numserie, ValidatesOnDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
+                 Text="{Binding Numserie, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
                  MaxLength="45" Grid.Row="5" Margin="20,0,10,0"/>
 
         <!-- Estado -->
         <TextBlock Text="Estado: " FontSize="15" Grid.Row="4" Grid.Column="1" Margin="20,10,0,0"/>
         <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}" x:Name="txtEstado"
-                 Text="{Binding articulo.Estado, ValidatesOnDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
+                 Text="{Binding Estado, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
                  MaxLength="45" Grid.Row="5" Grid.Column="1" Margin="20,0,10,0"/>
 
         <!-- Departamento -->
         <TextBlock Text="Departamento: " FontSize="15" Grid.Row="6" Margin="20,10,0,0"/>
         <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbDepartamento"
-                  Grid.Row="7" Margin="20,0,10,0"/>
+                  Grid.Row="7" Margin="20,0,10,0"
+                  ItemsSource="{Binding Departamentos}"
+                  DisplayMemberPath="Nombre"
+                  SelectedItem="{Binding DepartamentoSeleccionado, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}"/>
 
         <!-- Dentro de (otro artículo) -->
         <TextBlock Text="Dentro de (artículo): " FontSize="15" Grid.Row="6" Grid.Column="1" Margin="20,10,0,0"/>
         <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbDentrode"
-                  Grid.Row="7" Grid.Column="1" Margin="20,0,10,0"/>
+                  Grid.Row="7" Grid.Column="1" Margin="20,0,10,0"
+                  ItemsSource="{Binding Articulos}"
+                  DisplayMemberPath="Numserie"
+                  SelectedValuePath="Idarticulo"
+                  SelectedValue="{Binding Dentrode}"/>
 
         <!-- Fecha de alta -->
         <TextBlock Text="Fecha de alta: " FontSize="15" Grid.Row="8" Margin="20,10,0,0"/>
         <DatePicker Style="{StaticResource MaterialDesignOutlinedDatePicker}" x:Name="dpFechaalta"
-                    SelectedDate="{Binding articulo.Fechaalta, ValidatesOnDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
+                    SelectedDate="{Binding FechaAlta, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
                     Grid.Row="9" Margin="20,0,10,0"/>
 
         <!-- Usuario de alta -->
         <TextBlock Text="Usuario de alta: " FontSize="15" Grid.Row="8" Grid.Column="1" Margin="20,10,0,0"/>
         <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbUsuarioalta"
-                  Grid.Row="9" Grid.Column="1" Margin="20,0,10,0"/>
-
-        <!-- Fecha de baja -->
-        <TextBlock Text="Fecha de baja: " FontSize="15" Grid.Row="10" Margin="20,10,0,0"/>
-        <DatePicker Style="{StaticResource MaterialDesignOutlinedDatePicker}" x:Name="dpFechabaja"
-                    SelectedDate="{Binding articulo.Fechabaja, ValidatesOnDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
-                    Grid.Row="11" Margin="20,0,10,0"/>
-
-        <!-- Usuario de baja -->
-        <TextBlock Text="Usuario de baja: " FontSize="15" Grid.Row="10" Grid.Column="1" Margin="20,10,0,0"/>
-        <ComboBox Style="{StaticResource MaterialDesignOutlinedComboBox}" x:Name="cmbUsuariobaja"
-                  Grid.Row="11" Grid.Column="1" Margin="20,0,10,0"/>
+                  Grid.Row="9" Grid.Column="1" Margin="20,0,10,0"
+                  ItemsSource="{Binding Usuarios}"
+                  DisplayMemberPath="Username"
+                  SelectedItem="{Binding UsuarioSeleccionado, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}"/>
 
         <!-- Observaciones -->
         <TextBlock Text="Observaciones: " FontSize="15" Grid.Row="12" Margin="20,10,0,0"/>
         <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}" x:Name="txtObservaciones"
-                 Text="{Binding articulo.Observaciones, ValidatesOnDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
+                 Text="{Binding Observaciones, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}"
                  AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                  Height="100" VerticalContentAlignment="Top"
                  Grid.Row="13" Grid.ColumnSpan="2" Margin="20,0,10,0"/>
@@ -120,12 +127,14 @@
                     Grid.Row="14" Grid.ColumnSpan="2" Margin="0,20,10,20">
             <Button x:Name="btnCancelarArticulo"
                     Content="CANCELAR"
+                    IsCancel="True"
                     Margin="0,0,10,0"
                     Style="{StaticResource MaterialDesignRaisedButton}"
                     Background="White"
                     Foreground="#2B2A4C"/>
 
             <Button x:Name="btnGuardarArticulo"
+                    Click="btnGuardarArticulo_Click"
                     Content="GUARDAR"
                     Style="{StaticResource MaterialDesignRaisedButton}"
                     Background="#DE243A"

@@ -21,6 +21,12 @@ namespace di.proyecto.clase._2026.ViewModel
         #region Propiedades privadas
         private readonly ArticuloServicio _articuloServicio;
         private readonly ArticuloRepositorio _articuloRepositorio;
+        private readonly ModeloArticuloServicio _modeloServicio;
+        private readonly IGenericRepository<Modeloarticulo> _modeloRepositorio;
+        private readonly IGenericRepository<Espacio> _espacioRepositorio;
+        private readonly IGenericRepository<Departamento> _departamentoRepositorio;
+        private readonly IGenericRepository<Usuario> _usuarioRepositorio;
+
         private int? _idArticulo;
         private string? _numserie;
         private string? _estado;
@@ -66,25 +72,25 @@ namespace di.proyecto.clase._2026.ViewModel
             set => SetProperty(ref _fechaAlta, value);
         }
 
-        public Usuario? UsuarioAlta
+        public Usuario? UsuarioSeleccionado
         {
             get => _usuarioAlta;
             set => SetProperty(ref _usuarioAlta, value);
         }
 
-        public Modeloarticulo? ModeloArticulo
+        public Modeloarticulo? ModeloArticuloSeleccionado
         {
             get => _modeloArticulo;
             set => SetProperty(ref _modeloArticulo, value);
         }
 
-        public Departamento? Departamento
+        public Departamento? DepartamentoSeleccionado
         {
             get => _departamento;
             set => SetProperty(ref _departamento, value);
         }
 
-        public Espacio? Espacio
+        public Espacio? EspacioSeleccionado
         {
             get => _espacio;
             set => SetProperty(ref _espacio, value);
@@ -137,13 +143,21 @@ namespace di.proyecto.clase._2026.ViewModel
 
 
         #region Contructor e Inicializa
-        public ArticuloViewModel(ArticuloServicio articuloServicio, ArticuloRepositorio articuloRepositorio)
+        public ArticuloViewModel(ArticuloServicio articuloServicio, ArticuloRepositorio articuloRepositorio,
+            IGenericRepository<Modeloarticulo> modeloRepositorio, IGenericRepository<Espacio> espacioRepositorio,
+            IGenericRepository<Departamento> departamentoRepositorio, IGenericRepository<Usuario> usuarioRepositorio)
         {
             _articuloServicio = articuloServicio
                 ?? throw new ArgumentNullException(nameof(articuloServicio));
 
             _articuloRepositorio = articuloRepositorio
                 ?? throw new ArgumentNullException(nameof(articuloRepositorio));
+
+            _modeloRepositorio = modeloRepositorio;
+            _espacioRepositorio = espacioRepositorio;
+            _departamentoRepositorio = departamentoRepositorio;
+            _usuarioRepositorio = usuarioRepositorio;
+
 
             _modelosArticulos = new List<Modeloarticulo>();
             _usuarios = new List<Usuario>();
@@ -155,6 +169,10 @@ namespace di.proyecto.clase._2026.ViewModel
         public async Task InicializaASync()
         {
             Articulos = await _articuloServicio.ObtenerArticulosAsync();
+            ModelosArticulos = await _articuloServicio.ObtenerModelosAsync();
+            Espacios = await _articuloServicio.ObtenerEspaciosAsync();
+            Departamentos = await _articuloServicio.ObtenerDepartamentosAsync();
+            Usuarios = await _articuloServicio.ObtenerUsuariosAsync();
         }
         #endregion
 
@@ -172,11 +190,11 @@ namespace di.proyecto.clase._2026.ViewModel
                     Idarticulo = ultimoId + 1,
                     Numserie = Numserie,
                     Estado = Estado,
-                    Fechaalta = FechaAlta ?? DateTime.Today,   // la columna es "date", sin hora
-                    Usuarioalta = UsuarioAlta?.Idusuario,
-                    Modelo = ModeloArticulo!.Idmodeloarticulo,   // int obligatorio
-                    Departamento = Departamento?.Iddepartamento,
-                    Espacio = Espacio!.Idespacio,                 // int obligatorio
+                    Fechaalta = FechaAlta ?? DateTime.Today,   
+                    Usuarioalta = UsuarioSeleccionado?.Idusuario,
+                    Modelo = ModeloArticuloSeleccionado!.Idmodeloarticulo,   
+                    Departamento = DepartamentoSeleccionado?.Iddepartamento,
+                    Espacio = EspacioSeleccionado!.Idespacio,                 
                     Dentrode = Dentrode,
                     Observaciones = Observaciones
                 };

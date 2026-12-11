@@ -1,31 +1,23 @@
-﻿using di.proyecto.clase._2026.Datos.Repositorios;
-using di.proyecto.clase._2026.Modelos;
+﻿using di.proyecto.clase._2026.Modelos;
 using di.proyecto.clase._2026.Servicios;
-using di.proyecto.clase._2026.Servicios.Interfaces;
 using di.proyecto.clase._2026.ViewModel.Base;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace di.proyecto.clase._2026.ViewModel
 {
     public class ArticuloViewModel : ValidatableViewModel
     {
         #region Propiedades privadas
+        // Solo servicios: ninguno de estos campos es un repositorio
         private readonly ArticuloServicio _articuloServicio;
-        private readonly ArticuloRepositorio _articuloRepositorio;
         private readonly ModeloArticuloServicio _modeloServicio;
-        private readonly IGenericRepository<Modeloarticulo> _modeloRepositorio;
-        private readonly IGenericRepository<Espacio> _espacioRepositorio;
-        private readonly IGenericRepository<Departamento> _departamentoRepositorio;
-        private readonly IGenericRepository<Usuario> _usuarioRepositorio;
+        private readonly EspacioServicio _espacioServicio;
+        private readonly DepartamentoServicio _departamentoServicio;
+        private readonly UsuarioServicio _usuarioServicio;
 
         private int? _idArticulo;
         private string? _numserie;
@@ -38,11 +30,11 @@ namespace di.proyecto.clase._2026.ViewModel
         private int? _dentrode;
         private string? _observaciones;
 
-        private List<Modeloarticulo>? _modelosArticulos;
-        private List<Departamento>? _departamentos; 
-        private List<Espacio>? _espacios;
-        private List<Usuario>? _usuarios;
-        private List<Articulo>? _articulos;
+        private List<Modeloarticulo> _modelosArticulos;
+        private List<Departamento> _departamentos;
+        private List<Espacio> _espacios;
+        private List<Usuario> _usuarios;
+        private List<Articulo> _articulos;
         #endregion
 
 
@@ -102,9 +94,8 @@ namespace di.proyecto.clase._2026.ViewModel
             set => SetProperty(ref _dentrode, value);
         }
 
-        public string? Observaciones 
-        { 
-        
+        public string? Observaciones
+        {
             get => _observaciones;
             set => SetProperty(ref _observaciones, value);
         }
@@ -133,7 +124,7 @@ namespace di.proyecto.clase._2026.ViewModel
             set => SetProperty(ref _espacios, value);
         }
 
-        public List<Articulo>? Articulos
+        public List<Articulo> Articulos
         {
             get => _articulos;
             set => SetProperty(ref _articulos, value);
@@ -142,22 +133,24 @@ namespace di.proyecto.clase._2026.ViewModel
 
 
 
-        #region Contructor e Inicializa
-        public ArticuloViewModel(ArticuloServicio articuloServicio, ArticuloRepositorio articuloRepositorio,
-            IGenericRepository<Modeloarticulo> modeloRepositorio, IGenericRepository<Espacio> espacioRepositorio,
-            IGenericRepository<Departamento> departamentoRepositorio, IGenericRepository<Usuario> usuarioRepositorio)
+        #region Constructor e Inicializa
+        public ArticuloViewModel(
+            ArticuloServicio articuloServicio,
+            ModeloArticuloServicio modeloServicio,
+            EspacioServicio espacioServicio,
+            DepartamentoServicio departamentoServicio,
+            UsuarioServicio usuarioServicio)
         {
             _articuloServicio = articuloServicio
                 ?? throw new ArgumentNullException(nameof(articuloServicio));
-
-            _articuloRepositorio = articuloRepositorio
-                ?? throw new ArgumentNullException(nameof(articuloRepositorio));
-
-            _modeloRepositorio = modeloRepositorio;
-            _espacioRepositorio = espacioRepositorio;
-            _departamentoRepositorio = departamentoRepositorio;
-            _usuarioRepositorio = usuarioRepositorio;
-
+            _modeloServicio = modeloServicio
+                ?? throw new ArgumentNullException(nameof(modeloServicio));
+            _espacioServicio = espacioServicio
+                ?? throw new ArgumentNullException(nameof(espacioServicio));
+            _departamentoServicio = departamentoServicio
+                ?? throw new ArgumentNullException(nameof(departamentoServicio));
+            _usuarioServicio = usuarioServicio
+                ?? throw new ArgumentNullException(nameof(usuarioServicio));
 
             _modelosArticulos = new List<Modeloarticulo>();
             _usuarios = new List<Usuario>();
@@ -168,46 +161,51 @@ namespace di.proyecto.clase._2026.ViewModel
 
         public async Task InicializaASync()
         {
+            // ListAsync() viene heredado de ServicioGenerico: sin filtro devuelve todos los registros
             Articulos = await _articuloServicio.ObtenerArticulosAsync();
-            ModelosArticulos = await _articuloServicio.ObtenerModelosAsync();
-            Espacios = await _articuloServicio.ObtenerEspaciosAsync();
-            Departamentos = await _articuloServicio.ObtenerDepartamentosAsync();
-            Usuarios = await _articuloServicio.ObtenerUsuariosAsync();
+            ModelosArticulos = await _modeloServicio.ListAsync();
+            Espacios = await _espacioServicio.ListAsync();
+            Departamentos = await _departamentoServicio.ListAsync();
+            Usuarios = await _usuarioServicio.ListAsync();
         }
         #endregion
 
 
 
         #region Métodos públicos
-        public async Task GuardarArticuloAsync()
+        public async Task<bool> GuardarArticuloAsync()
         {
             ValidateAll();
-            if (!HasErrors)
+            if (HasErrors)
             {
-                int ultimoId = await _articuloRepositorio.ObtenerUltimoIdAsync();
-                Articulo articulo = new Articulo()
-                {
-                    Idarticulo = ultimoId + 1,
-                    Numserie = Numserie,
-                    Estado = Estado,
-                    Fechaalta = FechaAlta ?? DateTime.Today,   
-                    Usuarioalta = UsuarioSeleccionado?.Idusuario,
-                    Modelo = ModeloArticuloSeleccionado!.Idmodeloarticulo,   
-                    Departamento = DepartamentoSeleccionado?.Iddepartamento,
-                    Espacio = EspacioSeleccionado!.Idespacio,                 
-                    Dentrode = Dentrode,
-                    Observaciones = Observaciones
-                };
-                _articuloServicio.Add(articulo);
-                await _articuloServicio.SaveChangesAsync();
+                MessageBox.Show("Hay errores de validación. Por favor, corríjalos antes de guardar.",
+                    "Error de validación", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
             }
-            else
+
+            // Sin repositorio: se calcula el siguiente id a partir de los artículos
+            // que devuelve el servicio (se recargan para tener el dato actualizado).
+            List<Articulo> articulos = await _articuloServicio.ObtenerArticulosAsync();
+            int ultimoId = articulos.Count == 0 ? 0 : articulos.Max(a => a.Idarticulo);
+
+            Articulo articulo = new Articulo()
             {
-                MessageBox.Show("Hay errores de validación. Por favor, corríjalos antes de guardar.", "Error de validación",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+                Idarticulo = ultimoId + 1,
+                Numserie = Numserie,
+                Estado = Estado,
+                Fechaalta = FechaAlta ?? DateTime.Today,
+                Usuarioalta = UsuarioSeleccionado?.Idusuario,
+                Modelo = ModeloArticuloSeleccionado!.Idmodeloarticulo,
+                Departamento = DepartamentoSeleccionado?.Iddepartamento,
+                Espacio = EspacioSeleccionado!.Idespacio,
+                Dentrode = Dentrode,
+                Observaciones = Observaciones
+            };
+
+            // Add + SaveChangesAsync en una sola llamada del servicio
+            await _articuloServicio.CrearArticuloAsync(articulo);
+            return true;
         }
         #endregion
-
     }
 }

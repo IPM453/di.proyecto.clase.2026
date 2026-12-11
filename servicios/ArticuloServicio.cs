@@ -42,38 +42,6 @@ namespace di.proyecto.clase._2026.Servicios
                 cancellationToken: cancellationToken);
         }
 
-        public async Task<List<Departamento>> ObtenerDepartamentosAsync(
-            CancellationToken cancellationToken = default)
-        {
-            await using DiinventarioexamenContext context =
-                await _contextFactory.CreateDbContextAsync(cancellationToken);
-
-            return await context.Departamentos
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
-        }
-
-        public async Task<List<Espacio>> ObtenerEspaciosAsync(
-            CancellationToken cancellationToken = default)
-        {
-            await using DiinventarioexamenContext context =
-                await _contextFactory.CreateDbContextAsync(cancellationToken);
-
-            return await context.Espacios
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
-        }
-
-        public async Task<List<Usuario>> ObtenerUsuariosAsync(
-            CancellationToken cancellationToken = default)
-        {
-            await using DiinventarioexamenContext context =
-                await _contextFactory.CreateDbContextAsync(cancellationToken);
-
-            return await context.Usuarios
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
-        }
 
         public async Task<Articulo> CrearArticuloAsync(
             Articulo articulo,

@@ -55,6 +55,10 @@ namespace di.proyecto.clase._2026
             services.AddSingleton<UsuarioSesion>();
 
             // Registramos los servicios
+            services.AddScoped<EspacioServicio>();
+            services.AddScoped<DepartamentoServicio>();
+            services.AddScoped<UsuarioServicio>();
+            services.AddScoped<ModeloArticuloServicio>();
             services.AddTransient<IUsuarioServicio, UsuarioServicio>();
             services.AddTransient<IDialogoServicio, DialogoServicio>();
             services.AddTransient<IModeloArticuloServicio, ModeloArticuloServicio>();
